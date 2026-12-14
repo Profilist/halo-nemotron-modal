@@ -10,7 +10,7 @@
   </picture>
 </p>
 
-<h1 align="center">Modal jobs for Nemotron on Halo</h1>
+<h1 align="center">Modal jobs for Nemotron Optimization on Halo</h1>
 
 <p align="center">
   The Modal jobs behind <a href="https://huggingface.co/spaces/LarrisX/halo-nemotron-lightning">Training Nemotron 3.5 Lightning 4.26x faster on Halo</a>
@@ -70,7 +70,7 @@ The weights, the reference data and the Triton, DeepEP and quack caches all live
 
 ## Notes
 
-The scripts are kept as they ran, so paths still point at the cloud computers and the `halo-runs` Volume they were launched from. The final run used the competition branch's `relaxed_repeats.py`, pinned by commit and sha256 in [final-run](final-run/). NVIDIA Brev ran an earlier 8x H100 check through its own CLI, not these scripts.
+The scripts are kept as they ran, so paths still point at the cloud computers and the `halo-runs` Volume they were launched from. The final run used the competition branch's `relaxed_repeats.py`, pinned by commit and sha256 in [final-run](final-run/).
 
 ## License
 
