@@ -1,0 +1,12 @@
+{
+ "head": {
+  "path": "/workspace/b84-h100/trees/head",
+  "branch": "cleanup/merged",
+  "commit": "cccfcef2f66d3bb8aab0c7907a05e001c9ade91b"
+ },
+ "base": {
+  "path": "/workspace/b84-h100/trees/base",
+  "branch": null,
+  "commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
+ }
+}
