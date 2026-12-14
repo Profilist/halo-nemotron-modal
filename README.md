@@ -58,7 +58,7 @@ The final run's 51 launches are 22 measured, 2 warm-ups, and 27 probes for the b
 
 ## How a job runs
 
-Each job is a detached Modal function that runs a queue of benchmark launches in one 8x B200 container, up to 114 of them for run2. That skips a fresh container start for every launch and keeps the compile caches warm.
+Most jobs are a detached Modal function that runs a queue of benchmark launches in one 8-GPU container, up to 114 of them for run2. That skips a fresh container start for every launch and keeps the compile caches warm.
 
 - `launch.py` deploys the app and spawns the call, so it keeps running after my laptop closes
 - the code goes in as a git bundle and is cloned fresh, and the job refuses to start if the tree is dirty or the benchmark kit differs from the base's
