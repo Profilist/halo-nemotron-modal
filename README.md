@@ -1,14 +1,38 @@
-# Modal jobs for Nemotron 3.5 Lightning on Halo
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/halo-dark.png">
+    <img src="assets/halo-light.png" height="44" alt="Halo">
+  </picture>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/modal-dark.svg">
+    <img src="assets/modal-light.svg" height="40" alt="Modal">
+  </picture>
+</p>
 
-These are the Modal scripts behind my Halo Competition entry, [Training Nemotron 3.5 Lightning 4.26x faster on Halo](https://huggingface.co/spaces/LarrisX/halo-nemotron-lightning). The code being measured is on the public fork, [Profilist/halo, branch opt-nemotron](https://github.com/Profilist/halo/tree/opt-nemotron).
+<h1 align="center">Modal jobs for Nemotron on Halo</h1>
 
-Every GPU number in the writeup came from these jobs: the final scored run, the ablations, the B200 and H100 checks, and the cold-start check. They all run Halo's public 1.3.0 images (`public.ecr.aws/whitecircle/halo:blackwell-1.3.0` and `hopper-1.3.0`), which is the same environment the judges rerun in.
+<p align="center">
+  The Modal jobs behind <a href="https://huggingface.co/spaces/LarrisX/halo-nemotron-lightning">Training Nemotron 3.5 Lightning 4.26x faster on Halo</a>
+</p>
 
-The scripts are kept as they ran, which is why paths still point at the cloud computers and the `halo-runs` volume they were launched from. They're a record of what ran, not a packaged library.
+<p align="center">
+  <a href="https://huggingface.co/spaces/LarrisX/halo-nemotron-lightning"><strong>Writeup</strong></a> ·
+  <a href="https://github.com/Profilist/halo/tree/opt-nemotron"><strong>Code</strong></a> ·
+  <a href="https://huggingface.co/datasets/LarrisX/halo-nemotron-trajectories"><strong>Trajectories</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://huggingface.co/spaces/LarrisX/halo-nemotron-lightning">
+    <img src="assets/writeup.png" width="720" alt="The writeup's front page">
+  </a>
+</p>
+
+For the Halo Competition, I made NVIDIA's Nemotron 3.5 Lightning train 4.26x faster on Halo, from 8,996 to 38,326 tokens/s per GPU on 8x B200. Every GPU number in the writeup came from one of the jobs in this repo, run on Modal with Halo's own public 1.3.0 images, the same environment the judges rerun in.
 
 ## Usage
 
-From Dec 1 to Dec 13, 2026, the workspace's Halo apps billed **$2,174**, from `modal billing report`:
+From Dec 1 to 13, the Halo work billed $2,174 on Modal across 363 apps:
 
 | Resource | Billed |
 |---|---|
@@ -17,37 +41,37 @@ From Dec 1 to Dec 13, 2026, the workspace's Halo apps billed **$2,174**, from `m
 | CPU | $291 |
 | Memory | $188 |
 
-That's across 363 apps, including the early profiles and research rounds not listed below.
+## Jobs
 
-## The jobs
-
-| Folder | What it ran | GPUs | Launches | Billed |
+| Job | What it ran | GPUs | Launches | Billed |
 |---|---|---|---|---|
-| [final-run/](final-run/) | The scored result: `relaxed_repeats.py preview run` of ced0053d against the base db5cca3f, 1 repeat a side over 11 points (Dec 11) | 8x B200 | 51 (22 measured, 2 warm-ups, 27 largest-batch probes) | $158.18 |
-| [ablations-dec13/](ablations-dec13/) | One switch off at a time on the submitted commit, with head launches before and after each point's arms (Dec 13) | 8x B200 | 25 | $71.18 |
-| [run2-run3/](run2-run3/) | The big pre-freeze sweeps: head, base, knobs and one unmerged branch per arm, interleaved in one container (Dec 8–9) | 8x B200 | 114 + 65 | ~$282 + ~$286 |
-| [b200-check/](b200-check/) | The cleanup branch against the pre-cleanup candidate, plus 2-GPU tests (Dec 10) | 8x B200, 2x B200 | 22 | $65.50 |
-| [h100-check/](h100-check/) | The frozen training code against the base on Hopper (Dec 10) | 8x H100 | 13 | $34.87 |
-| [cold-start/](cold-start/) | Launches of the submitted commit with every compile cache empty, each in a fresh container, then a warm repeat in the same container, plus the DeepEP precompile GPU test (Dec 11). The base and "before" arms hung on a harness bug (socket paths on the volume), so only the submitted commit was measured | 8x B200, 2x B200 | 4 + test | $64.28 |
-| [cpu-jobs/](cpu-jobs/) | CPU-only runs of Halo's test suite in its image, and the Dec 10 three-repeat plan for the final run (`final_modal.py`), replaced when the organizers allowed 1 repeat | CPU | – | – |
-| [first-profiles/](first-profiles/) | Caching the weights and data on the volume, a single-Mamba-block bench, the first base profile (per-block share of step time), and the first 8-GPU base-against-head check (Dec 1–4) | 8x B200, 1x B200 | – | – |
+| [final-run](final-run/) | The scored result, the base against my commit, 1 launch a side over 11 points | 8x B200 | 51 | $158 |
+| [ablations-dec13](ablations-dec13/) | Each optimization switched off one at a time on the submitted commit | 8x B200 | 25 | $71 |
+| [run2-run3](run2-run3/) | The two big sweeps before the freeze, every candidate branch against the base | 8x B200 | 114 + 65 | ~$568 |
+| [b200-check](b200-check/) | The cleaned-up branch against the one before it, plus 2-GPU tests | 8x B200 | 22 | $66 |
+| [h100-check](h100-check/) | The same training code against the base on Hopper | 8x H100 | 13 | $35 |
+| [cold-start](cold-start/) | Launches with every compile cache empty, each in a fresh container | 8x B200 | 4 | $64 |
+| [cpu-jobs](cpu-jobs/) | Halo's CPU test suite in its own image | CPU | – | – |
+| [first-profiles](first-profiles/) | Caching the weights and data, the first Mamba-2 bench and base profile | 8x B200 | – | – |
 
-## How the jobs are built
+The final run's 51 launches are 22 measured, 2 warm-ups, and 27 probes for the base's largest batch at each length.
 
-Most of these files exist to keep long 8-GPU jobs safe and cheap to restart:
+## How a job runs
 
-- **Calls outlive the laptop.** Each job is deployed and then spawned (`launch.py`). `modal run --detach` dies with its launching client, so these jobs don't use it. A watcher (`watch.py`, `chain.sh`) polls the call and the app's bill, and stops the app before the bill passes the cap.
-- **Measured from a clean checkout.** The code ships into the container as a git bundle (`make_bundle.sh`) and is cloned fresh. The job refuses to start if the tree is dirty, if HEAD isn't the frozen commit, or if the benchmark kit differs from the base's.
-- **Nothing lost on a restart.** Every launch writes its recording to the volume and commits it straight away, with one line per launch in `summary.jsonl`. A restarted call resumes after the launches that already finished. The time budget lives in `budget.json`, so all attempts share it and a restart can't spend the cap twice. I added this after run3, where Modal restarted the call and each attempt got its own timeout.
-- **One cache for everyone.** The model weights, the reference data, and the Triton, DeepEP and quack caches live on the `halo-runs` volume. Containers don't re-download 60 GB or recompile at every launch, except in the cold-start check, which points every cache at an empty directory on purpose.
-- **Settings go into the image.** The container re-imports the script, so values set on the client, like tags and caps, are baked into the image's environment. Otherwise they silently fall back to the defaults.
+Each job is a detached Modal function that runs a queue of benchmark launches in one 8x B200 container, up to 114 of them for run2. That skips a fresh container start for every launch and keeps the compile caches warm.
 
-The final run's script is the competition branch's `competition/relaxed_repeats.py`, saved outside the checkout. `final-run/relaxed_repeats.commit` and `.sha256` pin the exact copy; the file itself is in [whitecircle/halo](https://github.com/whitecircle/halo/tree/competition).
+- `launch.py` deploys the app and spawns the call, so it keeps running after my laptop closes
+- the code goes in as a git bundle and is cloned fresh, and the job refuses to start if the tree is dirty or the benchmark kit differs from the base's
+- every launch saves to a shared Volume as soon as it finishes, so a restarted call picks up after the last finished launch
+- the time budget is shared by every attempt, so a restart can't spend it twice (run3 taught me this one)
+- [`watch.py`](final-run/watch.py) reads the app's bill while it runs and stops it before it goes over the cap
 
-## Other platforms
+The weights, the reference data and the Triton, DeepEP and quack caches all live on that same Volume, except in the cold-start job, which points every cache at an empty folder on purpose.
 
-NVIDIA Brev ran an earlier 8x H100 check on Dec 8 through Brev's own CLI, not these scripts. The writeup's Platforms used section has the full list.
+## Notes
+
+The scripts are kept as they ran, so paths still point at the cloud computers and the `halo-runs` Volume they were launched from. The final run used the competition branch's `relaxed_repeats.py`, pinned by commit and sha256 in [final-run](final-run/). NVIDIA Brev ran an earlier 8x H100 check through its own CLI, not these scripts.
 
 ## License
 
-Apache-2.0, as the competition's terms give for code that's separate from Halo.
+Apache-2.0
